@@ -1,3 +1,5 @@
 fastapi
 uvicorn
-mysql-connector-python
+sqlalchemy
+python-multipart
+email-validator
