@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Waste Food Management System</title>
+
+    <meta name="description" content="Waste Food Management System - Reduce food waste and help people in need.">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7f4;
+            color: #333;
+            text-align: center;
+        }
+
+        header {
+            background: #198754;
+            color: white;
+            padding: 25px 15px;
+        }
+
+        main {
+            padding: 50px 20px;
+        }
+
+        h1 {
+            margin-bottom: 15px;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            margin: 12px;
+            padding: 12px 25px;
+            background: #198754;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .btn:hover {
+            background: #146c43;
+        }
+
+        footer {
+            margin-top: 50px;
+            padding: 15px;
+            background: #e2e8e2;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Waste Food Management System</h1>
+        <p>Save Food, Reduce Waste, Help People</p>
+    </header>
+
+    <main>
+        <h2>Welcome to WFM</h2>
+
+        <p>
+            Our platform helps manage surplus food and connect
+            food donors with people who need it.
+        </p>
+
+        <p>
+            Together, we can reduce food waste and make a difference.
+        </p>
+
+        <!-- Update these links according to your actual Pages folder -->
+        <a href="Pages/login.html" class="btn">Login</a>
+
+        <a href="Pages/register.html" class="btn">Register</a>
+    </main>
+
+    <footer>
+        <p>© 2026 Waste Food Management System</p>
+    </footer>
+
+</body>
+</html>
