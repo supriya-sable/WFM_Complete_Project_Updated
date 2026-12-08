@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Registration Form Logic and API Call ---
     const userTypeHeading = document.getElementById('userTypeHeading');
     const registrationForm = document.querySelector('.registration-form');
-    const API_BASE_URL = 'http://127.0.0.1:8000';
+    const API_BASE_URL = 'https://wfmcompleteprojectupdated-production.up.railway.app';
     
     // 1. Get and Display User Type from URL
     const urlParams = new URLSearchParams(window.location.search);
