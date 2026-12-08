@@ -4,3 +4,4 @@ sqlalchemy
 python-multipart
 email-validator
 python-dotenv
+PyMySQL
