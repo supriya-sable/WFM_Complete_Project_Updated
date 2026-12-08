@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
     
     // --- Configuration ---
-    const API_BASE_URL = 'http://127.0.0.1:8000';
+    const API_BASE_URL = 'https://wfmcompleteprojectupdated-production.up.railway.app';
     
     // Attempt to get the User_ID from session storage
     const loggedInUserIdString = sessionStorage.getItem('user_id'); 
