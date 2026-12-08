@@ -31,11 +31,11 @@ if not DB_PASSWORD:
 # Create database connection URL
 DATABASE_URL = URL.create(
     drivername="mysql+pymysql",
-    username=root,
-    password=zYVkGbGbaHSvAkuPmvbbrtiCkfAGvHpC,
-    host=mysql.railway.internal,
-    port=3306,
-    database=railway,
+    username=DB_USER,
+    password=DB_PASSWORD,
+    host=DB_HOST,
+    port=DB_PORT,
+    database=DB_NAME,
 )
 
 
