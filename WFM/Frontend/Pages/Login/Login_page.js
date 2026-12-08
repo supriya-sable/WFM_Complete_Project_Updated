@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
     const loginForm = document.querySelector('.login-form');
     // Define the base API URL
-    const API_BASE_URL = 'http://127.0.0.1:8000'; 
+    const API_BASE_URL = 'https://wfmcompleteprojectupdated-production.up.railway.app'; 
     
     // Function to show/hide the error message UI
     const displayError = (message) => {
