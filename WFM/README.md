@@ -1,13 +1,13 @@
 # Waste Food Management System
 
 ## About the Project
-The Waste Food Management System is a web-based application designed to reduce food wastage by connecting food donors with people or organizations in need. Users can post surplus food,  view available food listings, and request food pickup.
+The Waste Food Management System is a web-based application designed to reduce food wastage by connecting food donors with people or organizations in need. Users can post surplus food, view available food listings, and request food pickup.
 
 ## Objectives
 - Reduce food wastage.
 - Connect food donors with people in need.
 - Make surplus food easier to share.
-- Provide a simple platform to manage food donation.
+- Provide a simple platform to manage food donations.
 
 ## Technologies Used
 - **Frontend:** HTML, CSS, JavaScript
