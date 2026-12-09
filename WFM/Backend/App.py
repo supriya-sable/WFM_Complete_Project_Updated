@@ -8,6 +8,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 import os
 import shutil 
+from Database_Setup import create_tables
 
 # --- CRITICAL FIX: Direct File Imports ---
 import Model as models  
@@ -27,11 +28,11 @@ if not IMAGE_DIR.exists():
 # Initialize FastAPI application
 app = FastAPI(title="Waste Food Management Auth & Food API")
 
+from Database_Setup import create_tables
+
 @app.on_event("startup")
 def initialize_database_tables():
-    """Create missing tables after the database connection is configured."""
-    models.Base.metadata.create_all(bind=engine)
-
+    create_tables()
 
 # --- CORS Configuration ---
 origins = [
