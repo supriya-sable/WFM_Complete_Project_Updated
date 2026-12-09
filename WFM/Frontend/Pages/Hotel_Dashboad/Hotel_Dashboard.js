@@ -1,3 +1,4 @@
+
 document.addEventListener('DOMContentLoaded', () => {
     
     // --- Configuration ---
@@ -53,15 +54,16 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
     
-    // --- NEW: Function to Handle Accept/Reject API Calls ---
+    // --- Function to Handle Accept/Reject API Calls ---
     const updateRequestStatus = async (requestId, newStatus, foodPostId) => {
         try {
-            // This calls the PUT /pickup/request/update/{request_id} API
             const response = await fetch(`${API_BASE_URL}/pickup/request/update/${requestId}`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
-                // Food_Post_ID is required by the backend to update the status of the food item
-                body: JSON.stringify({ Request_Status: newStatus, Food_Post_ID: parseInt(foodPostId) })
+                body: JSON.stringify({
+                    Request_Status: newStatus,
+                    Food_Post_ID: parseInt(foodPostId)
+                })
             });
 
             if (!response.ok) {
@@ -70,9 +72,9 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             alert(`Request ${requestId} successfully marked as ${newStatus}!`);
-            fetchHotelPickupRequests(); // Refresh the requests table
-            fetchMyListings(); // Refresh listings to show status change
-            fetchDashboardStats(); // Refresh stats
+            fetchHotelPickupRequests();
+            fetchMyListings();
+            fetchDashboardStats();
         } catch (error) {
             alert(`Error: ${error.message}`);
             console.error('Request Update API Error:', error);
@@ -80,14 +82,16 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
 
-    // --- Dashboard Stats Fetching (Analytics) ---
+    // --- Dashboard Stats Fetching ---
     async function fetchDashboardStats() {
         if (!loggedInUserId) return;
 
         try {
             const response = await fetch(`${API_BASE_URL}/hotel/stats/${loggedInUserId}`);
             if (!response.ok) throw new Error('Failed to fetch dashboard stats.');
+
             const stats = await response.json();
+
             document.getElementById('totalDonations').textContent = stats.total_donations || 0;
             document.getElementById('pendingRequests').textContent = stats.pending_requests || 0;
             document.getElementById('completedDonations').textContent = stats.completed_donations || 0;
@@ -111,8 +115,10 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             const response = await fetch(`${API_BASE_URL}/user/profile/${loggedInUserId}`);
             if (!response.ok) throw new Error('Failed to fetch user profile.');
+
             const userProfile = await response.json();
-            console.log(userProfile)
+            console.log(userProfile);
+
             document.getElementById('hotelName').textContent = userProfile.Name || 'Hotel/Restaurant';
             document.querySelector('.hotel-tagline').textContent = `Address: ${userProfile.Adress || 'N/A'}`;
             document.getElementById('profile-name').value = userProfile.Name || '';
@@ -120,7 +126,6 @@ document.addEventListener('DOMContentLoaded', () => {
             document.getElementById('profile-contact').value = userProfile.Phone_No || '';
         } catch (error) {
             console.error('Error fetching profile:', error);
-            // document.getElementById('hotelName').textContent = 'Error Loading Profile';
         }
     }
 
@@ -131,42 +136,54 @@ document.addEventListener('DOMContentLoaded', () => {
         tableBody.innerHTML = ''; 
 
         if (!loggedInUserId) {
-             tableBody.innerHTML = '<tr><td colspan="7">Please log in to view your listings.</td></tr>';
-             return;
+            tableBody.innerHTML = '<tr><td colspan="7">Please log in to view your listings.</td></tr>';
+            return;
         }
 
         try {
             const response = await fetch(`${API_BASE_URL}/food/mylisting/${loggedInUserId}`);
             if (!response.ok) throw new Error('Failed to fetch listings.');
+
             const listings = await response.json();
 
             if (listings.length === 0) {
-                 tableBody.innerHTML = '<tr><td colspan="7">You have no active food listings.</td></tr>';
-                 return;
+                tableBody.innerHTML = '<tr><td colspan="7">You have no active food listings.</td></tr>';
+                return;
             }
 
             listings.forEach(listing => {
                 const row = document.createElement('tr');
                 
                 let actionsHtml = '';
-                // Only allow Edit/Cancel if status is not Finalized (e.g., Collected/Cancelled)
-                if (listing.Food_Status === 'Available' || listing.Food_Status === 'Claimed' || listing.Food_Status === 'Ready for Delivery') {
+
+                if (
+                    listing.Food_Status === 'Available' ||
+                    listing.Food_Status === 'Claimed' ||
+                    listing.Food_Status === 'Ready for Delivery'
+                ) {
                     actionsHtml = `
-                        <button class="action-btn btn-edit" data-id="${listing.ID}" data-name="${listing.Food_Name}" data-quantity="${listing.Food_Quantity}" data-quality="${listing.Food_Quality}">Edit</button>
-                        <button class="action-btn btn-cancel" data-id="${listing.ID}">Cancel</button>
+                        <button class="action-btn btn-edit"
+                            data-id="${listing.ID}"
+                            data-name="${listing.Food_Name}"
+                            data-quantity="${listing.Food_Quantity}"
+                            data-quality="${listing.Food_Quality}">Edit</button>
+
+                        <button class="action-btn btn-cancel"
+                            data-id="${listing.ID}">Cancel</button>
                     `;
                 } else {
                     actionsHtml = `<span class="text-gray-500">No actions</span>`;
                 }
                 
                 const fullImageUrl = listing.Food_Image_URL ? 
-                                     `${API_BASE_URL}/${listing.Food_Image_URL}` : 
-                                     'https://placehold.co/50x50/cccccc/333333?text=No+Img';
+                    `${API_BASE_URL}/${listing.Food_Image_URL}` : 
+                    'https://placehold.co/50x50/cccccc/333333?text=No+Img';
                 
                 const expiryDisplay = formatExpiryTime(listing.Expiry_Time);
 
                 row.innerHTML = `
-                    <td><img src="${fullImageUrl}" alt="${listing.Food_Name}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;"></td>
+                    <td><img src="${fullImageUrl}" alt="${listing.Food_Name}"
+                        style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;"></td>
                     <td>${listing.ID}</td>
                     <td>${listing.Food_Name} (${listing.Food_Quality})</td>
                     <td>${listing.Food_Quantity}</td>
@@ -174,6 +191,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <td>${listing.Food_Status}</td>
                     <td>${actionsHtml}</td>
                 `;
+
                 tableBody.appendChild(row);
             });
             
@@ -184,14 +202,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // --- Function to Fetch and Populate PICKUP REQUESTS ---
+
+    // --- Function to Fetch and Populate Pickup Requests ---
     async function fetchHotelPickupRequests() {
         const tableBody = document.getElementById('pickupRequestsTableBody');
         tableBody.innerHTML = '<tr><td colspan="6">Fetching pending pickup requests...</td></tr>'; 
 
         if (!loggedInUserId) {
-             tableBody.innerHTML = '<tr><td colspan="6">Please log in to view requests.</td></tr>';
-             return;
+            tableBody.innerHTML = '<tr><td colspan="6">Please log in to view requests.</td></tr>';
+            return;
         }
 
         try {
@@ -202,20 +221,28 @@ document.addEventListener('DOMContentLoaded', () => {
             tableBody.innerHTML = ''; 
 
             if (requests.length === 0) {
-                 tableBody.innerHTML = '<tr><td colspan="6">No pending pickup requests at this time.</td></tr>';
-                 return;
+                tableBody.innerHTML = '<tr><td colspan="6">No pending pickup requests at this time.</td></tr>';
+                return;
             }
             
             requests.forEach(request => {
                 const row = document.createElement('tr');
                 const ngoName = request.ngo_user ? request.ngo_user.Name : 'N/A';
-                const foodName = request.food_item ? request.food_item.Food_Name : request.Food_Post_ID;
+
+                // Display the actual Food Post ID, not the food name.
+                const foodId = request.Food_Post_ID;
 
                 let actionsHtml = '';
+
                 if (request.Request_Status === 'Pending') {
                     actionsHtml = `
-                        <button class="action-btn btn-accept" data-id="${request.ID}" data-food-id="${request.Food_Post_ID}">Accept</button>
-                        <button class="action-btn btn-reject" data-id="${request.ID}" data-food-id="${request.Food_Post_ID}">Reject</button>
+                        <button class="action-btn btn-accept"
+                            data-id="${request.ID}"
+                            data-food-id="${request.Food_Post_ID}">Accept</button>
+
+                        <button class="action-btn btn-reject"
+                            data-id="${request.ID}"
+                            data-food-id="${request.Food_Post_ID}">Reject</button>
                     `;
                 } else {
                     actionsHtml = `<span>${request.Request_Status}</span>`;
@@ -224,11 +251,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 row.innerHTML = `
                     <td>${request.ID}</td>
                     <td>${ngoName}</td>
-                    <td>${foodName}</td>
+                    <td>${foodId}</td>
                     <td>${formatExpiryTime(request.Request_Time)}</td>
                     <td>${request.Request_Status}</td>
                     <td>${actionsHtml}</td>
                 `;
+
                 tableBody.appendChild(row);
             });
 
@@ -239,7 +267,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // --- Action Listeners for My Listings Table (Edit/Cancel) ---
+
+    // --- Action Listeners for My Listings Table ---
     function attachListingActionListeners() {
         document.getElementById('myListingsTableBody').removeEventListener('click', handleActionClick); 
         document.getElementById('myListingsTableBody').addEventListener('click', handleActionClick);
@@ -271,7 +300,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
     
-    // --- Action Listeners for Pickup Requests Table (Accept/Reject) ---
+
+    // --- Action Listeners for Pickup Requests Table ---
     function attachRequestActionListeners() {
         document.getElementById('pickupRequestsTableBody').removeEventListener('click', handleRequestActionClick); 
         document.getElementById('pickupRequestsTableBody').addEventListener('click', handleRequestActionClick);
@@ -296,8 +326,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
 
-    // --- MODAL EVENT HANDLERS ---
-    
+    // --- Modal Event Handlers ---
     const closeModal = () => {
         editModal.classList.remove('active');
         editForm.reset();
@@ -325,12 +354,11 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         updateFoodPost(foodId, updatePayload);
-        
         closeModal();
     });
 
 
-    // --- CORE LOGIC: Post Food Availability (UNCHANGED) ---
+    // --- Post Food Availability ---
     if (hotelPostForm) {
         const foodNameInput = document.getElementById('food-name');
         const foodDescriptionInput = document.getElementById('food-description');
@@ -382,9 +410,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     if (errorResponse.detail && Array.isArray(errorResponse.detail)) {
                         const missingFields = errorResponse.detail
-                            .map(error => {
-                                return error.loc[error.loc.length - 1]; 
-                            })
+                            .map(error => error.loc[error.loc.length - 1])
                             .join(', ');
 
                         errorMessage = `Post Failed (422): Please fill out the required fields: ${missingFields}`;
@@ -404,9 +430,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 
-    // --- Initial function calls to populate the page ---
+    // --- Initial function calls ---
     fetchUserProfile();
     fetchMyListings();
     fetchDashboardStats(); 
-    fetchHotelPickupRequests(); // Fetch pending pickup requests on load
+    fetchHotelPickupRequests();
 });
